@@ -28,10 +28,54 @@ jobs:
         run: |
           python check_vpngate.py
 
-      - name: Commit and Push live_vpngate.yaml
+      - name: Split Full Nodes to live2 and Filter JP/KR to live
+        run: |
+          python3 - << 'EOF'
+          import re
+          import yaml
+
+          SRC = "live_vpngate.yaml"
+          FULL_DST = "live2_vpngate.yaml"
+
+          with open(SRC, "r", encoding="utf-8") as f:
+              raw_text = f.read()
+
+          # 1. 原本测活出来的全量节点存到 live2_vpngate.yaml
+          with open(FULL_DST, "w", encoding="utf-8") as f:
+              f.write(raw_text)
+
+          data = yaml.safe_load(raw_text)
+          jp_pat = re.compile(r"(🇯🇵|\bJP\b|日本|Japan)", re.IGNORECASE)
+          kr_pat = re.compile(r"(🇰🇷|\bKR\b|韩国|韓國|Korea)", re.IGNORECASE)
+
+          def hit(node, pat):
+              if not isinstance(node, dict):
+                  return False
+              text = " ".join(str(node.get(k, "")) for k in ("name", "country", "server", "remarks"))
+              return bool(pat.search(text))
+
+          # 2. 只保留 5 个活的 JP + 5 个活的 KR 写回 live_vpngate.yaml
+          if isinstance(data, dict) and isinstance(data.get("proxies"), list):
+              proxies = data["proxies"]
+              jp = [n for n in proxies if hit(n, jp_pat)][:5]
+              kr = [n for n in proxies if hit(n, kr_pat)][:5]
+              out = dict(data)
+              out["proxies"] = jp + kr
+          elif isinstance(data, list):
+              jp = [n for n in data if hit(n, jp_pat)][:5]
+              kr = [n for n in data if hit(n, kr_pat)][:5]
+              out = jp + kr
+          else:
+              out = data
+
+          with open(SRC, "w", encoding="utf-8") as f:
+              yaml.safe_dump(out, f, allow_unicode=True, sort_keys=False)
+          EOF
+
+      - name: Commit and Push
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add live_vpngate.yaml
-          git commit -m "auto: update 10 JP and 10 KR live vpngate nodes" || exit 0
+          git add live_vpngate.yaml live2_vpngate.yaml
+          git commit -m "auto: update live_vpngate.yaml (JP/KR) and live2_vpngate.yaml (full)" || exit 0
           git push
