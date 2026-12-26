@@ -1,7 +1,7 @@
 proxies:
-- name: VPNGate-JP-219.100.37.223-443-tcp
+- name: VPNGate-JP-219.100.37.13-443-tcp
   type: openvpn
-  server: 219.100.37.223
+  server: 219.100.37.13
   port: 443
   proto: tcp
   udp: false
@@ -163,9 +163,9 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: VPNGate-JP-219.100.37.213-443-tcp
+- name: VPNGate-JP-219.100.37.9-443-tcp
   type: openvpn
-  server: 219.100.37.213
+  server: 219.100.37.9
   port: 443
   proto: tcp
   udp: false
@@ -327,9 +327,9 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: VPNGate-JP-219.100.37.127-443-tcp
+- name: VPNGate-JP-219.100.37.114-443-tcp
   type: openvpn
-  server: 219.100.37.127
+  server: 219.100.37.114
   port: 443
   proto: tcp
   udp: false
@@ -491,9 +491,9 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: VPNGate-JP-219.100.37.4-443-tcp
+- name: VPNGate-JP-219.100.37.121-443-tcp
   type: openvpn
-  server: 219.100.37.4
+  server: 219.100.37.121
   port: 443
   proto: tcp
   udp: false
@@ -655,9 +655,9 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: VPNGate-JP-219.100.37.197-443-tcp
+- name: VPNGate-JP-219.100.37.84-443-tcp
   type: openvpn
-  server: 219.100.37.197
+  server: 219.100.37.84
   port: 443
   proto: tcp
   udp: false
@@ -819,9 +819,9 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: VPNGate-KR-175.199.235.10-995-tcp
+- name: VPNGate-KR-211.63.219.212-995-tcp
   type: openvpn
-  server: 175.199.235.10
+  server: 211.63.219.212
   port: 995
   proto: tcp
   udp: false
@@ -983,9 +983,9 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: VPNGate-KR-59.15.245.216-995-tcp
+- name: VPNGate-KR-211.106.59.131-995-tcp
   type: openvpn
-  server: 59.15.245.216
+  server: 211.106.59.131
   port: 995
   proto: tcp
   udp: false
@@ -1311,9 +1311,9 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: VPNGate-KR-218.153.203.214-995-tcp
+- name: VPNGate-KR-121.172.192.131-995-tcp
   type: openvpn
-  server: 218.153.203.214
+  server: 121.172.192.131
   port: 995
   proto: tcp
   udp: false
@@ -1475,9 +1475,9 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: VPNGate-KR-222.102.95.219-995-tcp
+- name: VPNGate-KR-220.92.176.236-995-tcp
   type: openvpn
-  server: 222.102.95.219
+  server: 220.92.176.236
   port: 995
   proto: tcp
   udp: false
