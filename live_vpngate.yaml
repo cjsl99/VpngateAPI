@@ -1475,9 +1475,9 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: VPNGate-KR-221.145.42.120-995-tcp
+- name: VPNGate-KR-222.111.230.9-995-tcp
   type: openvpn
-  server: 221.145.42.120
+  server: 222.111.230.9
   port: 995
   proto: tcp
   udp: false
